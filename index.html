@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>素材分层规则</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#f6f7f9;color:#1f2937}header{background:#17324d;color:#fff;padding:22px 28px;display:flex;align-items:center;gap:16px}h1{margin:0 0 6px;font-size:24px}header p{margin:0;opacity:.8;font-size:13px}.sort-btn{margin-left:auto;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155;cursor:pointer}.sort-btn:hover{background:#f1f5f9}.wrap{padding:22px 28px;overflow:auto}.table-box{background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:auto;box-shadow:0 2px 10px #0f172a0a}table{border-collapse:separate;border-spacing:0;min-width:2200px;width:100%;font-size:13px}th,td{border-bottom:1px solid #edf0f3;border-right:1px solid #f0f1f3;padding:10px 11px;text-align:left;vertical-align:top;white-space:pre-wrap;line-height:1.45;background:#fff}th{position:sticky;top:0;background:#eef3f7;color:#334155;font-weight:650;white-space:nowrap;z-index:2}.info{display:inline-block;margin-left:5px;color:#64748b;font-size:12px;cursor:help}th:nth-child(1),td:nth-child(1){position:sticky;left:0;width:82px;min-width:82px;max-width:82px;z-index:3}th:nth-child(2),td:nth-child(2){position:sticky;left:105px;width:116px;min-width:116px;max-width:116px;z-index:3;box-shadow:4px 0 7px -6px #475569}th:nth-child(1),th:nth-child(2){background:#eef3f7;z-index:4}tr:hover td{background:#f8fbff}tr:hover td:nth-child(1),tr:hover td:nth-child(2){background:#f8fbff}.pool{font-weight:700}.pool[data-pool="放量池"]{color:#087f5b}.pool[data-pool="待汰换"]{color:#b42318}.pool[data-pool="召回复推池"]{color:#7c3aed}.pool[data-pool="稳投池"]{color:#2563eb}.pool[data-pool="潜力测试池"]{color:#b45309}.empty{color:#cbd5e1}.note{color:#64748b;font-size:12px;margin-top:12px}.cell-input{width:100%;min-width:90px;box-sizing:border-box;padding:6px 7px;border:1px solid #94a3b8;border-radius:4px;background:#fff;font:inherit;color:inherit}.cell-input:focus{outline:2px solid #93c5fd;border-color:#2563eb}.toggle{display:inline-flex;align-items:center;cursor:pointer}.toggle input{position:absolute;opacity:0;pointer-events:none}.track{width:38px;height:22px;border-radius:12px;background:#cbd5e1;position:relative;transition:.18s}.track:after{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:.18s}.toggle input:checked+.track{background:#16a34a}.toggle input:checked+.track:after{transform:translateX(16px)}.check{width:17px;height:17px;accent-color:#2563eb;cursor:pointer}.check:disabled{cursor:not-allowed;opacity:.65}.locked{color:#64748b}.edit-row td{background:#fffbeb}.edit-row:hover td{background:#fff7d6}</style></head>
+<body><header><div><h1>素材分层规则</h1><p>飞书多维表格 · 全部规则视图 · 导出快照</p></div><button id="sortRule" class="sort-btn" type="button">按展示规则排序</button></header><main class="wrap"><div class="table-box"><table id="t"><thead></thead><tbody></tbody></table></div><div class="note">数据来源：飞书多维表格“美津浓品牌分析总表”，当前视图“全部规则”。关闭“是否启用”后可编辑本行规则；空白单元格表示原表为空。</div></main>
+<script>
+const headers=['规则池','规则类型','规则编码','规则名称','优先级','排序号','是否启用','主操作池','主池上限','全域类型','判定窗口期','触发条件','前置条件','建议动作','规则说明','判定窗口天数','最小消耗','最小订单数','最大订单数','订单数等于','最小点击数','最小CTR','最小ROI','最大ROI','最小有消耗天数','历史最高单日GMV门槛','历史最高单日订单门槛','要求商品承接','要求季节/活动信号','兜底规则','低效优先级'];
+const raw=`待汰换\tCOOLING\tCOOLING_HIGH_SPEND_NO_ORDER\t高消耗无成交\t5\t1\t是\t是\t150\t全部\t近30日\t近30日消耗达到高消耗门槛且0成交\t无\t冷却/控量\t近期烧钱但没有成交，优先进入治理清单。\t30\t120.00\t\t\t0\t\t\t\t\t\t\t\t否\t否\t否\t严重优先
+待汰换\tCOOLING\tCOOLING_CONTINUOUS_LOW_EFF\t连续低效\t5\t2\t是\t是\t150\t全部\t近30日\t近30日多天有消耗，ROI低且订单少\t无\t待治理\t连续投放但效率低，进入冷却观察或待移出确认。\t30\t80.00\t\t1\t\t\t\t1.00\t3\t\t\t\t\t否\t否\t否\t普通
+放量池\tSCALE\tSCALE_HIGH_ROI\t高ROI放量\t1\t10\t是\t是\t100\t全部\t近7日\t近7日订单充足且ROI高\t无\t追投/复制计划\t近期已经证明能跑出来，优先追投放量。\t7\t50.00\t3\t\t\t\t\t5.00\t\t\t\t\t否\t否\t否\t
+放量池\tSCALE\tSCALE_RECENT_REBURN\t近期复燃成功\t1\t11\t是\t是\t100\t全部\t近7日\t近7日重新出单且ROI较高\t无\t继续放量\t近期重新跑出成交，可继续观察放量。\t7\t10.00\t1\t\t\t\t\t8.00\t\t\t\t\t否\t否\t否\t
+召回复推池\tRECALL\tRECALL_HIST_BOOM_ACTIVE_PRODUCT\t历史爆款商品可承接\t4\t20\t是\t是\t500\t全部\t历史+近30日\t历史最高单日GMV或订单达到爆款门槛，近期弱活跃或待复推\t要求商品在售/可承接优先\t复推测试\t历史证明过，但需要结合商品在售、库存、季节和活动重新测试。\t30\t\t\t\t\t\t\t\t\t\t1000.00\t3\t是\t否\t否\t
+稳投池\tSTEADY\tSTEADY_STABLE_ORDER\t稳定出单控本\t2\t30\t是\t是\t200\t全部\t近30日\t近30日订单稳定且ROI达标\t无\t控本守量\t能稳定出单，但不一定适合激进放量。\t30\t\t3\t\t\t\t\t3.00\t\t\t\t\t否\t否\t否\t
+潜力测试池\tTEST\tTEST_SMALL_ORDER_HIGH_ROI\t小样本出单ROI高\t3\t40\t是\t是\t400\t全部\t近30日\t近30日少量出单且ROI高\t无\t继续轻测\t样本不大但成交质量好，适合小预算继续验证。\t30\t3.00\t1\t2\t\t\t\t5.00\t\t\t\t\t否\t否\t否\t
+潜力测试池\tTEST\tTEST_CTR_NO_ORDER\tCTR有信号未成交\t3\t41\t是\t是\t400\t全部\t近30日\t近30日点击和CTR达标但未成交\t无\t低预算验证\t点击兴趣存在但尚未转化，低预算验证承接问题。\t30\t5.00\t\t\t0\t20\t3.0000%\t\t\t\t\t\t否\t否\t否\t
+召回复推池\tRECALL\tRECALL_HIST_TRACE_SEASON\t历史有痕迹季节回来\t4\t50\t是\t是\t500\t全部\t历史\t历史有过较好GMV或订单，等待商品/季节/活动机会\t商品季节/活动回来优先\t商品/季节召回\t历史有价值但不一定是头部爆款，适合在商品重新承接时复测。\t\t\t\t\t\t\t\t\t\t\t500.00\t2\t否\t是\t否\t
+待汰换\tLONGTAIL\tLONGTAIL_WEAK_SIGNAL\t有流量弱信号\t99\t90\t是\t否\t0\t全部\t历史\t有消耗或点击但未达到主操作池门槛\t无\t不进主操作池\t保留归档，不进入业务主看板，避免干扰操作。\t\t\t\t\t\t\t\t\t\t\t\t\t否\t否\t是\t
+待汰换\tLONGTAIL\tLONGTAIL_NO_SIGNAL\t无有效信号\t99\t99\t是\t否\t0\t全部\t历史\t无有效消耗、点击或转化信号\t无\t不进主操作池\t无明显操作价值，仅保留素材资产记录。\t\t\t\t\t\t\t\t\t\t\t\t\t否\t否\t是\t`;
+const specialFields={
+COOLING_HIGH_SPEND_NO_ORDER:['否','否','否','严重优先'],COOLING_CONTINUOUS_LOW_EFF:['否','否','否','普通'],RECALL_HIST_BOOM_ACTIVE_PRODUCT:['是','否','否',''],RECALL_HIST_TRACE_SEASON:['否','是','否',''],LONGTAIL_WEAK_SIGNAL:['否','否','是',''],LONGTAIL_NO_SIGNAL:['否','否','是','']
+};
+const hidden=new Set([1,2,9]); const visible=headers.map((h,i)=>({h,i})).filter(x=>!hidden.has(x.i)); const rows=raw.split('\n').map(r=>{const cells=r.split('\t');return [...cells.slice(0,27),...(specialFields[cells[2]]||['否','否','否',''])]});
+const tbody=document.querySelector('tbody');
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); const isYes=v=>v==='是'; const booleanCols=new Set([7,27,28,29]); const editableCols=new Set([8,...Array.from({length:12},(_,n)=>n+15)]);
+const fieldRemarks={
+'判定窗口天数':'小类规则使用的近期数据窗口；例如7表示近7日，30表示近30日。',
+'最小消耗':'命中该小类所需的最低近期消耗；为空表示不限制。',
+'最小订单数':'命中该小类所需的最低订单数；为空表示不限制。',
+'最大订单数':'命中该小类允许的最高订单数；用于小样本测试、低效治理等。',
+'订单数等于':'命中该小类时订单数必须等于该值；常用于0成交规则。',
+'最小点击数':'命中该小类所需的最低点击数；为空表示不限制。',
+'最小CTR':'命中该小类所需的最低CTR；例如3%填0.03。',
+'最小ROI':'命中该小类所需的最低ROI；为空表示不限制。',
+'最大ROI':'命中该小类允许的最高ROI；常用于低效治理。',
+'最小有消耗天数':'窗口内至少有多少天产生消耗；用于连续低效等规则。',
+'历史最高单日GMV门槛':'历史单日GMV达到该门槛才命中；用于召回复推。',
+'历史最高单日订单门槛':'历史单日订单达到该门槛才命中；用于召回复推。',
+'要求商品承接':'是否要求商品在售、库存、活动或其他承接条件优先满足。',
+'要求季节/活动信号':'是否要求季节回来、活动承接或业务人工确认信号。',
+'兜底规则':'是否为未命中主规则后的兜底归类。',
+'低效优先级':'冷却治理类规则的处理优先级。'
+};
+document.querySelector('thead').innerHTML='<tr>'+visible.map(x=>{const remark=fieldRemarks[x.h];return `<th${remark?` title="${esc(remark)}"`:''}>${x.h}${remark?'<span class="info" aria-hidden="true">ⓘ</span>':''}</th>`}).join('')+'</tr>';
+function cell(row,rowIndex,col){const value=row[col]||'', enabled=isYes(row[6]); if(col===6)return `<label class="toggle" title="${enabled?'关闭后可编辑本行':'开启后将锁定本行'}"><input type="checkbox" data-action="enable" data-row="${rowIndex}" ${enabled?'checked':''}><span class="track"></span></label>`; if(booleanCols.has(col))return `<input class="check" type="checkbox" data-action="bool" data-row="${rowIndex}" data-col="${col}" ${isYes(value)?'checked':''} ${enabled?'disabled':''}>`; if(editableCols.has(col)&&!enabled)return `<input class="cell-input" data-action="text" data-row="${rowIndex}" data-col="${col}" value="${esc(value)}">`; return value?`<span class="${editableCols.has(col)?'locked':''}">${esc(value)}</span>`:'<span class="empty">—</span>';}
+let sorted=false; function render(){tbody.innerHTML=rows.map((r,i)=>({r,i})).sort((a,b)=>sorted?((Number(a.r[4])||999)-(Number(b.r[4])||999)||(Number(a.r[5])||999)-(Number(b.r[5])||999)):a.i-b.i).map(({r,i})=>`<tr class="${isYes(r[6])?'':'edit-row'}">${visible.map(({i:col})=>`<td class="${col===0?'pool':''}" data-pool="${col===0?esc(r[0]):''}">${cell(r,i,col)}</td>`).join('')}</tr>`).join('');}
+tbody.addEventListener('change',e=>{const el=e.target,row=rows[Number(el.dataset.row)]; if(!row)return; if(el.dataset.action==='enable'){row[6]=el.checked?'是':'否';render()}else if(el.dataset.action==='bool'){row[Number(el.dataset.col)]=el.checked?'是':'否'}}); tbody.addEventListener('input',e=>{const el=e.target;if(el.dataset.action==='text')rows[Number(el.dataset.row)][Number(el.dataset.col)]=el.value}); document.querySelector('#sortRule').addEventListener('click',e=>{sorted=!sorted;e.currentTarget.textContent=sorted?'恢复原始排序':'按展示规则排序';render()}); render();
+</script></body></html>
