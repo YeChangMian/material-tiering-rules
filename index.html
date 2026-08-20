@@ -18,9 +18,9 @@ const raw=`待汰换\tCOOLING\tCOOLING_HIGH_SPEND_NO_ORDER\t高消耗无成交\t
 const specialFields={
 COOLING_HIGH_SPEND_NO_ORDER:['否','否','否','严重优先'],COOLING_CONTINUOUS_LOW_EFF:['否','否','否','普通'],RECALL_HIST_BOOM_ACTIVE_PRODUCT:['是','否','否',''],RECALL_HIST_TRACE_SEASON:['否','是','否',''],LONGTAIL_WEAK_SIGNAL:['否','否','是',''],LONGTAIL_NO_SIGNAL:['否','否','是','']
 };
-const hidden=new Set([1,2,9]); const visible=headers.map((h,i)=>({h,i})).filter(x=>!hidden.has(x.i)); const rows=raw.split('\n').map(r=>{const cells=r.split('\t');return [...cells.slice(0,27),...(specialFields[cells[2]]||['否','否','否',''])]});
+const hidden=new Set([1,2,7,8,9]); const visible=headers.map((h,i)=>({h,i})).filter(x=>!hidden.has(x.i)); const rows=raw.split('\n').map(r=>{const cells=r.split('\t');return [...cells.slice(0,27),...(specialFields[cells[2]]||['否','否','否',''])]});
 const tbody=document.querySelector('tbody');
-const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); const isYes=v=>v==='是'; const booleanCols=new Set([7,27,28,29]); const editableCols=new Set([8,...Array.from({length:12},(_,n)=>n+15)]);
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); const isYes=v=>v==='是'; const booleanCols=new Set([27,28,29]); const editableCols=new Set([...Array.from({length:12},(_,n)=>n+15)]);
 const fieldRemarks={
 '判定窗口天数':'小类规则使用的近期数据窗口；例如7表示近7日，30表示近30日。',
 '最小消耗':'命中该小类所需的最低近期消耗；为空表示不限制。',
